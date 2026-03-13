@@ -183,13 +183,15 @@ export async function generateReplyForTone(
   return callGemini(prompt);
 }
 
+import type { EmailCategory, EmailPriority } from '@/types/email';
+
 export async function processEmail(email: {
   subject: string;
   body: string;
 }): Promise<{
   summary: string;
-  category: string;
-  priority: string;
+  category: EmailCategory;
+  priority: EmailPriority;
   tasks: Array<{ title: string; description: string; dueDate: string | null }>;
   replies: { professional: string; friendly: string; brief: string };
 }> {
@@ -215,8 +217,8 @@ export async function processEmail(email: {
 
   return {
     summary,
-    category: category.toLowerCase().trim(),
-    priority: priority.toLowerCase().trim(),
+    category: category.toLowerCase().trim() as EmailCategory,
+    priority: priority.toLowerCase().trim() as EmailPriority,
     tasks,
     replies: { professional, friendly, brief },
   };

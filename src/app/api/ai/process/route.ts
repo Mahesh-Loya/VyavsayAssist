@@ -29,10 +29,8 @@ export async function POST(req: NextRequest) {
     email.processed = true;
     email.processedAt = new Date();
     email.summary = result.summary;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    email.category = result.category as any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    email.priority = result.priority as any;
+    email.category = result.category;
+    email.priority = result.priority;
     await email.save();
 
     const savedTasks = await Promise.all(
